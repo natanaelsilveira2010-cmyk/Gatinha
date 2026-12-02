@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+
+<title>De Natanael para meu Lírio dos Vales</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: white;
+    font-family: Georgia, serif;
+    background:
+    radial-gradient(ellipse at 50% 10%,
+    #12345a 0%, #09182d 42%, #030711 100%);
+    overflow-x: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 18px;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 70% 20%, white, transparent),
+    radial-gradient(2px 2px at 82% 72%, #9bd7ff, transparent);
+    background-size: 260px 220px;
+    animation: brilho 5s infinite alternate;
+}
+
+@keyframes brilho {
+    to { opacity: 0.3; }
+}
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #5bb7ff;
+    text-shadow: 0 0 14px #168fff;
+    animation: subir linear forwards;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+.intro {
+    width: min(680px, 100%);
+    text-align: center;
+    padding: 45px 22px;
+    border: 1px solid #70bfff55;
+    border-radius: 28px;
+    background: linear-gradient(145deg,
+    #0b1b31e8, #050c19ee);
+    box-shadow: 0 0 60px #168fff30;
+    animation: aparecer 1.3s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-hearts {
+    font-size: 30px;
+    letter-spacing: 12px;
+    color: #8bd0ff;
+    animation: pulsar 2s infinite;
+}
+
+@keyframes pulsar {
+    50% { transform: scale(1.12); }
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 4rem);
+    font-weight: normal;
+    color: #eaf7ff;
+    text-shadow: 0 0 22px #248fff;
+}
+
+.subtitle {
+    color: #9bd3ff;
+    font-size: clamp(1.1rem, 4vw, 1.55rem);
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+button {
+    border: 1px solid #8ed1ff;
+    background: linear-gradient(135deg,
+    #1d6fb0, #12345e);
+    color: white;
+    border-radius: 999px;
+    padding: 15px 30px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 0 24px #168fff55;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+.hint {
+    margin-top: 22px;
+    color: #769cbd;
+    font: 12px Arial;
+    letter-spacing: 1px;
+}
+
+#memories {
+    display: none;
+    padding: 42px 18px 60px;
+    min-height: 100vh;
+}
+
+.content {
+    width: min(900px, 100%);
+    margin: auto;
+    text-align: center;
+}
+
+.section-title {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: normal;
+    color: #c6e8ff;
+}
+
+.caption {
+    color: #8dbce0;
+    font-style: italic;
+    margin-bottom: 28px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 26px auto;
+    max-width: 760px;
+}
+
+.photo {
+    margin: 0;
+    padding: 9px;
+    border: 1px solid #72bdff66;
+    border-radius: 20px;
+    background: #102b49;
+    box-shadow: 0 12px 35px #0008;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.counter-card {
+    max-width: 700px;
+    margin: 34px auto 0;
+    padding: 25px 18px;
+    border: 1px solid #67b9ff66;
+    border-radius: 22px;
+    background: #07172b;
+    box-shadow: 0 0 40px #087bd533;
+}
+
+.counter-card h3 {
+    font-weight: normal;
+    color: #cceaff;
+    font-size: clamp(1.35rem, 4vw, 2rem);
+}
+
+.counter-note {
+    color: #83b5dc;
+    font: 13px Arial;
+    margin-bottom: 22px;
+}
+
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.unit {
+    padding: 14px 5px;
+    border-radius: 14px;
+    background: #0e2b49;
+    border: 1px solid #4b9bd455;
+}
+
+.num {
+    display: block;
+    font: bold clamp(1.4rem, 5vw, 2.6rem) Arial;
+    color: #d9f0ff;
+}
+
+.label {
+    display: block;
+    margin-top: 6px;
+    color: #8bbce3;
+    font: 11px Arial;
+    text-transform: uppercase;
+}
+
+.footer {
+    margin-top: 32px;
+    color: #6996ba;
+    font-size: 13px;
+}
+
+@media(max-width:520px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .photo img {
+        height: auto;
+        max-height: 480px;
+    }
+
+    .timer {
+        gap: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="hearts" id="hearts"></div>
+
+<main>
+
+<section class="screen" id="opening">
+
+    <div class="intro">
+
+        <div class="small-hearts">
+            ♡ ♥ ♡
+        </div>
+
+        <h1>De Natanael</h1>
+
+        <p class="subtitle">
+            para meu Lírio dos Vales
+        </p>
+
+        <button id="enterButton">
+            Abrir minha surpresa 💙
+        </button>
+
+        <div class="hint">
+            UMA SURPRESA FEITA ESPECIALMENTE PARA VOCÊ
+        </div>
+
+    </div>
+
+</section>
+
+<section id="memories">
+
+    <div class="content">
+
+        <div class="small-hearts">
+            ♡ 💙 ♡
+        </div>
+
+        <h2 class="section-title">
+            Nossas lembranças
+        </h2>
+
+        <p class="caption">
+            Alguns momentos que merecem ficar guardados.
+        </p>
+
+        <div class="gallery">
+
+            <figure class="photo">
+                <img src="foto1.jpg" alt="Foto especial 1">
+            </figure>
+
+            <figure class="photo">
+                <img src="foto2.jpg" alt="Foto especial 2">
+            </figure>
+
+        </div>
+
+        <div class="counter-card">
+
+            <h3>
+                Há aproximadamente 11 anos...
+            </h3>
+
+            <p class="counter-note">
+                Uma contagem simbólica desde
+                1º de dezembro de 2015.
+                A data é aproximada e pode ser ajustada depois.
+            </p>
+
+            <div class="timer">
+
+                <div class="unit">
+                    <span class="num" id="days">0</span>
+                    <span class="label">Dias</span>
+                </div>
+
+                <div class="unit">
+                    <span class="num" id="hours">00</span>
+                    <span class="label">Horas</span>
+                </div>
+
+                <div class="unit">
+                    <span class="num" id="minutes">00</span>
+                    <span class="label">Minutos</span>
+                </div>
+
+                <div class="unit">
+                    <span class="num" id="seconds">00</span>
+                    <span class="label">Segundos</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="footer">
+            Feito por Natanael 💙
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<script>
+
+const hearts = document.getElementById('hearts');
+
+function makeHeart() {
+
+    const h = document.createElement('span');
+
+    h.className = 'heart';
+
+    h.textContent = ['♡', '♥', '💙'][
+        Math.floor(Math.random() * 3)
+    ];
+
+    h.style.left = Math.random() * 100 + '%';
+
+    h.style.fontSize =
+        (14 + Math.random() * 23) + 'px';
+
+    h.style.animationDuration =
+        (7 + Math.random() * 7) + 's';
+
+    hearts.appendChild(h);
+
+    setTimeout(() => h.remove(), 14500);
+}
+
+for (let i = 0; i < 18; i++) {
+    setTimeout(makeHeart, i * 220);
+}
+
+setInterval(makeHeart, 650);
+
+
+document.getElementById('enterButton')
+.addEventListener('click', () => {
+
+    document.getElementById('opening').style.display = 'none';
+
+    document.getElementById('memories').style.display = 'block';
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+});
+
+
+const startDate = new Date(2015, 11, 1, 0, 0, 0);
+
+function updateCounter() {
+
+    const now = new Date();
+
+    let diff = Math.max(0, now - startDate);
+
+    const totalSeconds = Math.floor(diff / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+
+    const hours = Math.floor(
+        (totalSeconds % 86400) / 3600
+    );
+
+    const minutes = Math.floor(
+        (totalSeconds % 3600) / 60
+    );
+
+    const seconds = totalSeconds % 60;
+
+    document.getElementById('days').textContent =
+        days.toLocaleString('pt-BR');
+
+    document.getElementById('hours').textContent =
+        String(hours).padStart(2, '0');
+
+    document.getElementById('minutes').textContent =
+        String(minutes).padStart(2, '0');
+
+    document.getElementById('seconds').textContent =
+        String(seconds).padStart(2, '0');
+
+}
+
+updateCounter();
+
+setInterval(updateCounter, 1000);
+
+</script>
+
+</body>
+</html>
